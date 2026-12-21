@@ -1,0 +1,93 @@
+package com.example.visit.module.user.login;
+
+import com.example.visit.entity.User;
+import com.example.visit.module.user.repository.UserRepository;
+import com.example.visit.security.JwtUtil;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Spy;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class LoginHandlerTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Spy
+    private PasswordEncoder passwordEncoder = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
+
+    @Mock
+    private JwtUtil jwtUtil;
+
+    @InjectMocks
+    private LoginHandler loginHandler;
+
+    @Test
+    @DisplayName("Успешный вход с валидными учетными данными")
+    void handler_shouldReturnTokenWhenCredentialsAreValid() {
+        LoginCommand command = new LoginCommand("testuser", "Password1");
+        User user = new User("testuser", passwordEncoder.encode("Password1"), "ROLE_USER");
+
+        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(user));
+        when(jwtUtil.generateToken("testuser")).thenReturn("mock-jwt-token");
+
+        LoginResult result = loginHandler.handler(command);
+
+        assertNotNull(result);
+        assertEquals("mock-jwt-token", result.token());
+        verify(userRepository).findByUsername("testuser");
+        verify(jwtUtil).generateToken("testuser");
+    }
+
+    @Test
+    @DisplayName("Ошибка входа с неверными учетными данными")
+    void handler_shouldThrowWhenUserNotFound() {
+        LoginCommand command = new LoginCommand("unknown", "Password1");
+
+        when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
+
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> loginHandler.handler(command));
+        assertEquals("Неверное имя пользователя или пароль", exception.getMessage());
+
+        verify(jwtUtil, never()).generateToken(anyString());
+    }
+
+    @Test
+    @DisplayName("Ошибка входа с неверным паролем")
+    void handler_shouldThrowWhenPasswordIsWrong() {
+        LoginCommand command = new LoginCommand("testuser", "WrongPassword");
+        User user = new User("testuser", passwordEncoder.encode("Password1"), "ROLE_USER");
+
+        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(user));
+
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> loginHandler.handler(command));
+        assertEquals("Неверное имя пользователя или пароль", exception.getMessage());
+
+        verify(jwtUtil, never()).generateToken(anyString());
+    }
+
+    @Test
+    @DisplayName("Успешный вход с валидными учетными данными")
+    void handler_shouldGenerateTokenWithUsername() {
+        LoginCommand command = new LoginCommand("alice", "SecurePass2");
+        User user = new User("alice", passwordEncoder.encode("SecurePass2"), "ROLE_ADMIN");
+
+        when(userRepository.findByUsername("alice")).thenReturn(Optional.of(user));
+        when(jwtUtil.generateToken("alice")).thenReturn("token-alice");
+
+        LoginResult result = loginHandler.handler(command);
+
+        assertEquals("token-alice", result.token());
+    }
+}
