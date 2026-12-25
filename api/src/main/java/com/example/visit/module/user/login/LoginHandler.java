@@ -20,7 +20,7 @@ public class LoginHandler {
     }
 
     public LoginResult handler(LoginCommand command) {
-        User user = userRepository.findByUsername(command.username())
+        User user = userRepository.findByUsername(command.email())
                 .orElseThrow(() -> new RuntimeException("Неверное имя пользователя или пароль"));
         if (!passwordEncoder.matches(command.password(), user.getPassword())) {
             throw new RuntimeException("Неверное имя пользователя или пароль");

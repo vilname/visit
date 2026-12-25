@@ -19,11 +19,11 @@ public class RegisterHandler {
     }
 
     public void handler(RegisterCommand command) {
-        if (userRepository.existsByUsername(command.username())) {
-            throw new UsernameAlreadyExistsException(command.username());
+        if (userRepository.existsByUsername(command.email())) {
+            throw new UsernameAlreadyExistsException(command.email());
         }
         User user = new User();
-        user.setUsername(command.username());
+        user.setEmail(command.email());
         user.setPassword(passwordEncoder.encode(command.password()));
         user.setRole("ROLE_USER");
 

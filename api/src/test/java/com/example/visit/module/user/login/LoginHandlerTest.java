@@ -36,18 +36,18 @@ class LoginHandlerTest {
     @Test
     @DisplayName("Успешный вход с валидными учетными данными")
     void handler_shouldReturnTokenWhenCredentialsAreValid() {
-        LoginCommand command = new LoginCommand("testuser", "Password1");
-        User user = new User("testuser", passwordEncoder.encode("Password1"), "ROLE_USER");
+        LoginCommand command = new LoginCommand("test@mail.com", "Password1");
+        User user = new User("test@mail.com", passwordEncoder.encode("Password1"), "ROLE_USER");
 
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(user));
-        when(jwtUtil.generateToken("testuser")).thenReturn("mock-jwt-token");
+        when(userRepository.findByUsername("test@mail.com")).thenReturn(Optional.of(user));
+        when(jwtUtil.generateToken("test@mail.com")).thenReturn("mock-jwt-token");
 
         LoginResult result = loginHandler.handler(command);
 
         assertNotNull(result);
         assertEquals("mock-jwt-token", result.token());
-        verify(userRepository).findByUsername("testuser");
-        verify(jwtUtil).generateToken("testuser");
+        verify(userRepository).findByUsername("test@mail.com");
+        verify(jwtUtil).generateToken("test@mail.com");
     }
 
     @Test
@@ -66,10 +66,10 @@ class LoginHandlerTest {
     @Test
     @DisplayName("Ошибка входа с неверным паролем")
     void handler_shouldThrowWhenPasswordIsWrong() {
-        LoginCommand command = new LoginCommand("testuser", "WrongPassword");
-        User user = new User("testuser", passwordEncoder.encode("Password1"), "ROLE_USER");
+        LoginCommand command = new LoginCommand("test@mail.com", "WrongPassword");
+        User user = new User("test@mail.com", passwordEncoder.encode("Password1"), "ROLE_USER");
 
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(user));
+        when(userRepository.findByUsername("test@mail.com")).thenReturn(Optional.of(user));
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> loginHandler.handler(command));
         assertEquals("Неверное имя пользователя или пароль", exception.getMessage());

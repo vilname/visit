@@ -17,7 +17,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Setter
 @Getter
 @Table(name = "users",
-        uniqueConstraints = @UniqueConstraint(columnNames = "username"))
+        uniqueConstraints = @UniqueConstraint(columnNames = "email"))
 public class User implements UserDetails {
 
     @Id
@@ -25,7 +25,13 @@ public class User implements UserDetails {
     private Long id;
 
     @Column(nullable = false, unique = true, length = 50)
-    private String username;
+    private String email;
+
+    @Column
+    private String firstName;
+
+    @Column
+    private String lastName;
 
     @Column(nullable = false)
     private String password;
@@ -45,12 +51,16 @@ public class User implements UserDetails {
     }
 
 
-    public User(String username, String password, String role) {
-        this.username = username;
+    public User(String email, String password, String role) {
+        this.email = email;
         this.password = password;
         this.role = role;
     }
 
+    @Override
+    public String getUsername() {
+        return email;
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
