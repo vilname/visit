@@ -1,5 +1,6 @@
 package com.example.visit.entity;
 
+import com.example.visit.module.user.register.RegisterCommand;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -55,10 +56,9 @@ public class User implements UserDetails {
     }
 
 
-    public User(String email, String password, String role) {
+    public User(String email, String password) {
         this.email = email;
         this.password = password;
-        this.role = role;
     }
 
     @Override
@@ -68,10 +68,21 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(role));
+        return roles.stream()
+                .map(r -> new SimpleGrantedAuthority(r.getRole()))
+                .toList();
     }
 
     @Override public boolean isAccountNonExpired() { return true; }
     @Override public boolean isAccountNonLocked() { return true; }
     @Override public boolean isCredentialsNonExpired() { return true; }
+
+//    public void createUser(RegisterCommand command, String passwordEncoder) {
+//        this.setEmail(command.email());
+//        this.setPassword(passwordEncoder);
+//
+//        List<Role> role = this.getRoles()
+//
+//        this.setRoles("ROLE_USER");
+//    }
 }

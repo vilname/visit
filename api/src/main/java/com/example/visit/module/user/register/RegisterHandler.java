@@ -25,7 +25,6 @@ public class RegisterHandler {
         User user = new User();
         user.setEmail(command.email());
         user.setPassword(passwordEncoder.encode(command.password()));
-        user.setRole("ROLE_USER");
 
         userRepository.save(user);
     }

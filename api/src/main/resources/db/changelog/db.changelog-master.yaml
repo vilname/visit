@@ -17,3 +17,5 @@ databaseChangeLog:
       file: db/changelog/changes/008-create-visit.yaml
   - include:
       file: db/changelog/changes/009-create-role.yaml
+  - include:
+      file: db/changelog/changes/010-remove-role-from-users.yaml

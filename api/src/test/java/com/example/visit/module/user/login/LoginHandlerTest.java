@@ -1,5 +1,6 @@
 package com.example.visit.module.user.login;
 
+import com.example.visit.entity.Role;
 import com.example.visit.entity.User;
 import com.example.visit.module.user.repository.UserRepository;
 import com.example.visit.security.JwtUtil;
@@ -12,6 +13,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -33,11 +35,25 @@ class LoginHandlerTest {
     @InjectMocks
     private LoginHandler loginHandler;
 
+    private User createUser(String email, String rawPassword, String roleName) {
+        User user = new User();
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(rawPassword));
+        user.setEnabled(true);
+        user.setCreatedAt(java.time.Instant.now());
+
+        Role role = new Role();
+        role.setRole(roleName);
+        role.setUser(user);
+        user.setRoles(List.of(role));
+        return user;
+    }
+
     @Test
     @DisplayName("Успешный вход с валидными учетными данными")
     void handler_shouldReturnTokenWhenCredentialsAreValid() {
         LoginCommand command = new LoginCommand("test@mail.com", "Password1");
-        User user = new User("test@mail.com", passwordEncoder.encode("Password1"), "ROLE_USER");
+        User user = createUser("test@mail.com", "Password1", "ROLE_USER");
 
         when(userRepository.findByUsername("test@mail.com")).thenReturn(Optional.of(user));
         when(jwtUtil.generateToken("test@mail.com")).thenReturn("mock-jwt-token");
@@ -67,7 +83,7 @@ class LoginHandlerTest {
     @DisplayName("Ошибка входа с неверным паролем")
     void handler_shouldThrowWhenPasswordIsWrong() {
         LoginCommand command = new LoginCommand("test@mail.com", "WrongPassword");
-        User user = new User("test@mail.com", passwordEncoder.encode("Password1"), "ROLE_USER");
+        User user = createUser("test@mail.com", "Password1", "ROLE_USER");
 
         when(userRepository.findByUsername("test@mail.com")).thenReturn(Optional.of(user));
 
@@ -81,7 +97,7 @@ class LoginHandlerTest {
     @DisplayName("Успешный вход с валидными учетными данными")
     void handler_shouldGenerateTokenWithUsername() {
         LoginCommand command = new LoginCommand("alice", "SecurePass2");
-        User user = new User("alice", passwordEncoder.encode("SecurePass2"), "ROLE_ADMIN");
+        User user = createUser("test@mail.com", "Password1", "ROLE_USER");
 
         when(userRepository.findByUsername("alice")).thenReturn(Optional.of(user));
         when(jwtUtil.generateToken("alice")).thenReturn("token-alice");

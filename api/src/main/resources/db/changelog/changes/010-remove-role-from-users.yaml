@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 10
+      author: alexander
+      changes:
+        - dropColumn:
+            tableName: users
+            columnName: role
+
+  - changeSet:
+      id: 11
+      author: alexander
+      changes:
+        - addColumn:
+            tableName: role
+            columns:
+              - column:
+                  name: role
+                  type: VARCHAR(50)
+                  defaultValue: 'ROLE_USER'
+                  constraints:
+                    nullable: false
