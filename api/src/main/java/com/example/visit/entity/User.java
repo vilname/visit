@@ -1,6 +1,5 @@
 package com.example.visit.entity;
 
-import com.example.visit.module.user.register.RegisterCommand;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.ArrayList;

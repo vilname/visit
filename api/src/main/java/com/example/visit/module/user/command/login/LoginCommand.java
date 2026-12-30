@@ -1,4 +1,4 @@
-package com.example.visit.module.user.login;
+package com.example.visit.module.user.command.login;
 
 import jakarta.validation.constraints.NotBlank;
 

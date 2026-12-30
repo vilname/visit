@@ -2,11 +2,11 @@ package com.example.visit.controller.v1;
 
 import com.example.visit.exception.GlobalExceptionHandler;
 import com.example.visit.exception.UsernameAlreadyExistsException;
-import com.example.visit.module.user.login.LoginHandler;
-import com.example.visit.module.user.login.LoginResult;
-import com.example.visit.module.user.register.RegisterHandler;
-import com.example.visit.module.user.login.LoginCommand;
-import com.example.visit.module.user.register.RegisterCommand;
+import com.example.visit.module.user.command.login.LoginHandler;
+import com.example.visit.module.user.command.login.LoginResult;
+import com.example.visit.module.user.command.register.RegisterHandler;
+import com.example.visit.module.user.command.login.LoginCommand;
+import com.example.visit.module.user.command.register.RegisterCommand;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

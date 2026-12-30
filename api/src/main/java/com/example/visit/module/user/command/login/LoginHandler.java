@@ -1,4 +1,4 @@
-package com.example.visit.module.user.login;
+package com.example.visit.module.user.command.login;
 
 import com.example.visit.entity.User;
 import com.example.visit.module.user.repository.UserRepository;
@@ -20,7 +20,7 @@ public class LoginHandler {
     }
 
     public LoginResult handler(LoginCommand command) {
-        User user = userRepository.findByUsername(command.email())
+        User user = userRepository.findByEmail(command.email())
                 .orElseThrow(() -> new RuntimeException("Неверное имя пользователя или пароль"));
         if (!passwordEncoder.matches(command.password(), user.getPassword())) {
             throw new RuntimeException("Неверное имя пользователя или пароль");

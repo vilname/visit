@@ -1,4 +1,4 @@
-package com.example.visit.module.user.register;
+package com.example.visit.module.user.command.register;
 
 import com.example.visit.entity.User;
 import com.example.visit.exception.UsernameAlreadyExistsException;
@@ -19,7 +19,7 @@ public class RegisterHandler {
     }
 
     public void handler(RegisterCommand command) {
-        if (userRepository.existsByUsername(command.email())) {
+        if (userRepository.existsByEmail(command.email())) {
             throw new UsernameAlreadyExistsException(command.email());
         }
         User user = new User();

@@ -2,6 +2,9 @@ package com.example.visit.module.user.login;
 
 import com.example.visit.entity.Role;
 import com.example.visit.entity.User;
+import com.example.visit.module.user.command.login.LoginCommand;
+import com.example.visit.module.user.command.login.LoginHandler;
+import com.example.visit.module.user.command.login.LoginResult;
 import com.example.visit.module.user.repository.UserRepository;
 import com.example.visit.security.JwtUtil;
 import org.junit.jupiter.api.DisplayName;
@@ -55,14 +58,14 @@ class LoginHandlerTest {
         LoginCommand command = new LoginCommand("test@mail.com", "Password1");
         User user = createUser("test@mail.com", "Password1", "ROLE_USER");
 
-        when(userRepository.findByUsername("test@mail.com")).thenReturn(Optional.of(user));
+        when(userRepository.findByEmail("test@mail.com")).thenReturn(Optional.of(user));
         when(jwtUtil.generateToken("test@mail.com")).thenReturn("mock-jwt-token");
 
         LoginResult result = loginHandler.handler(command);
 
         assertNotNull(result);
         assertEquals("mock-jwt-token", result.token());
-        verify(userRepository).findByUsername("test@mail.com");
+        verify(userRepository).findByEmail("test@mail.com");
         verify(jwtUtil).generateToken("test@mail.com");
     }
 
@@ -71,7 +74,7 @@ class LoginHandlerTest {
     void handler_shouldThrowWhenUserNotFound() {
         LoginCommand command = new LoginCommand("unknown", "Password1");
 
-        when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
+        when(userRepository.findByEmail("unknown")).thenReturn(Optional.empty());
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> loginHandler.handler(command));
         assertEquals("Неверное имя пользователя или пароль", exception.getMessage());
@@ -85,7 +88,7 @@ class LoginHandlerTest {
         LoginCommand command = new LoginCommand("test@mail.com", "WrongPassword");
         User user = createUser("test@mail.com", "Password1", "ROLE_USER");
 
-        when(userRepository.findByUsername("test@mail.com")).thenReturn(Optional.of(user));
+        when(userRepository.findByEmail("test@mail.com")).thenReturn(Optional.of(user));
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> loginHandler.handler(command));
         assertEquals("Неверное имя пользователя или пароль", exception.getMessage());
@@ -99,7 +102,7 @@ class LoginHandlerTest {
         LoginCommand command = new LoginCommand("alice", "SecurePass2");
         User user = createUser("test@mail.com", "Password1", "ROLE_USER");
 
-        when(userRepository.findByUsername("alice")).thenReturn(Optional.of(user));
+        when(userRepository.findByEmail("alice")).thenReturn(Optional.of(user));
         when(jwtUtil.generateToken("alice")).thenReturn("token-alice");
 
         LoginResult result = loginHandler.handler(command);
