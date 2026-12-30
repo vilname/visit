@@ -3,3 +3,17 @@ databaseChangeLog:
       file: db/changelog/changes/001-create-users.yaml
   - include:
       file: db/changelog/changes/002-rename-username-to-email-add-name-fields.yaml
+  - include:
+      file: db/changelog/changes/003-create-category.yaml
+  - include:
+      file: db/changelog/changes/004-create-service.yaml
+  - include:
+      file: db/changelog/changes/005-create-doctor.yaml
+  - include:
+      file: db/changelog/changes/006-create-doctor-schedule.yaml
+  - include:
+      file: db/changelog/changes/007-create-doctor-schedule-exception.yaml
+  - include:
+      file: db/changelog/changes/008-create-visit.yaml
+  - include:
+      file: db/changelog/changes/009-create-role.yaml

@@ -2,6 +2,7 @@ package com.example.visit.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -36,14 +37,17 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String password;
 
-    @Column(nullable = false, length = 20)
-    private String role = "ROLE_USER";
-
     @Column(nullable = false)
     private boolean enabled = true;
 
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
+
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    private Doctor doctor;
+
+    @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
+    private List<Role> roles = new ArrayList<>();
 
     @PrePersist
     void onCreate() {

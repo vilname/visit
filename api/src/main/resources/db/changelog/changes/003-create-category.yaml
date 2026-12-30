@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: Ivan
+      changes:
+        - createTable:
+            tableName: category
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name_doctor
+                  type: Varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: name_service
+                  type: Varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true

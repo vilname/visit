@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 5
+      author: Ivan
+      changes:
+        - createTable:
+            tableName: doctor
+            columns:
+                - column:
+                    name: id
+                    type: BIGINT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+                - column:
+                    name: experience_start_date
+                    type: TIMESTAMP WITH TIME ZONE
+                    constraints:
+                      nullable: false
+                - column:
+                    name: user_id
+                    type: BIGINT
+                    constraints:
+                      nullable: false
+                      unique: true
+                - column:
+                    name: category_id
+                    type: BIGINT
+                    constraints:
+                        nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_doctor_user_id
+            baseTableName: doctor
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            onDelete: RESTRICT
+        - addForeignKeyConstraint:
+            constraintName: fk_doctor_category_id
+            baseTableName: doctor
+            baseColumnNames: category_id
+            referencedTableName: category
+            referencedColumnNames: id
+            onDelete: RESTRICT
+                
