@@ -2,40 +2,11 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthForm from '../../components/AuthForm/AuthForm';
 import { login } from '../../services/authService';
-
-const USERNAME_MIN = 3;
-const USERNAME_MAX = 50;
-const PASSWORD_MIN = 8;
-const PASSWORD_MAX = 100;
-const USERNAME_REGEXP = /^[a-zA-Z0-9_]+$/;
-const PASSWORD_REGEXP = /^(?=.*[0-9])(?=.*[a-zA-Z]).+$/;
-
-function validateField(name, value) {
-  switch (name) {
-    case 'username': {
-      if (!value) return 'Имя пользователя обязательно';
-      if (value.length < USERNAME_MIN || value.length > USERNAME_MAX)
-        return `От ${USERNAME_MIN} до ${USERNAME_MAX} символов`;
-      if (!USERNAME_REGEXP.test(value))
-        return 'Только буквы, цифры и подчёркивание';
-      return '';
-    }
-    case 'password': {
-      if (!value) return 'Пароль обязателен';
-      if (value.length < PASSWORD_MIN || value.length > PASSWORD_MAX)
-        return `От ${PASSWORD_MIN} до ${PASSWORD_MAX} символов`;
-      if (!PASSWORD_REGEXP.test(value))
-        return 'Должна быть буква и цифра';
-      return '';
-    }
-    default:
-      return '';
-  }
-}
+import { validateField } from '../../utils/authValidation';
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
@@ -51,8 +22,8 @@ export default function LoginPage() {
     async (e) => {
       e.preventDefault();
       const fieldErrors = {};
-      ['username', 'password'].forEach((name) => {
-        const val = name === 'username' ? username : password;
+      ['email', 'password'].forEach((name) => {
+        const val = name === 'email' ? email : password;
         const err = validateField(name, val);
         if (err) fieldErrors[name] = err;
       });
@@ -62,28 +33,28 @@ export default function LoginPage() {
       }
       setIsLoading(true);
       try {
-        const { token } = await login(username, password);
+        const { token } = await login(email, password);
         localStorage.setItem('token', token);
-        navigate('/lk');
+        navigate('/');
       } catch (err) {
         setServerError(err.message || 'Не удалось войти');
       } finally {
         setIsLoading(false);
       }
     },
-    [username, password, navigate]
+    [email, password, navigate]
   );
 
   const fields = useMemo(
     () => [
       {
-        name: 'username',
+        name: 'email',
         label: 'Имя пользователя',
         type: 'text',
         placeholder: 'ivan_ivanov',
-        value: username,
-        onChange: handleChange('username', setUsername),
-        error: errors.username,
+        value: email,
+        onChange: handleChange('email', setEmail),
+        error: errors.email,
       },
       {
         name: 'password',
@@ -95,7 +66,7 @@ export default function LoginPage() {
         error: errors.password,
       },
     ],
-    [username, password, errors, handleChange]
+    [email, password, errors, handleChange]
   );
 
   return (

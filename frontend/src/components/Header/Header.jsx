@@ -1,10 +1,26 @@
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import './Header.css';
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(true);
+    const [isAuth, setIsAuth] = useState(Boolean(localStorage.getItem('token')));
+    const navigate = useNavigate();
+    const location = useLocation();
     const toggleMenu = () => setMenuOpen((prev) => !prev);
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        console.log('token', token);
+
+        setIsAuth(Boolean(localStorage.getItem('token')));
+    }, [location.pathname]);
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        setIsAuth(false);
+        navigate('/login');
+    }
 
     return (
         <header class="mhs-header">
@@ -37,8 +53,19 @@ export default function Header() {
             </nav>
 
             <div class="mhs-header__actions">
-                <Link to="/login" class="mhs-header__action-btn">Войти</Link>
-                <Link to="/register" class="mhs-header__action-btn mhs-header__action-btn--accent">Регистрация</Link>
+                {isAuth ? (
+                    <button
+                        className="mhs-header__action-btn"
+                        onClick={handleLogout}
+                    >
+                        Выход
+                    </button>  
+                ) : (
+                    <>
+                        <Link to="/login" className="mhs-header__action-btn">Войти</Link>
+                        <Link to="/register" className="mhs-header__action-btn mhs-header__action-btn--accent">Регистрация</Link>
+                    </>
+                )}
             </div>
         </div>
         </header>
