@@ -70,8 +70,8 @@ export default function RegisterPage() {
   );
 
   return (
-    <div className="auth-page">
-      <div className="auth-page__card">
+    <div className="w-full px-6">
+      <div className="bg-white rounded-xl shadow-lg p-8 max-w-md mx-auto">
         <AuthForm
           fields={fields}
           onSubmit={handleSubmit}
@@ -80,9 +80,9 @@ export default function RegisterPage() {
           isLoading={isLoading}
           error={serverError}
         />
-        <p className="auth-page__switch">
+        <p className="text-sm text-gray-500 text-center mt-4">
           Уже есть аккаунт?{' '}
-          <Link to="/login" className="auth-page__switch-link">
+          <Link to="/login" className="text-blue-500 font-semibold hover:text-blue-600 hover:underline transition-colors">
             Войти
           </Link>
         </p>

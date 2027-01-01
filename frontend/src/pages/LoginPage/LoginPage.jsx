@@ -70,23 +70,23 @@ export default function LoginPage() {
   );
 
   return (
-    <div className="auth-page">
-      <div className="auth-page__card">
-        <AuthForm
-          fields={fields}
-          onSubmit={handleSubmit}
-          title="Вход"
-          submitLabel="Войти"
-          isLoading={isLoading}
-          error={serverError}
-        />
-        <p className="auth-page__switch">
-          Нет аккаунта?{' '}
-          <Link to="/register" className="auth-page__switch-link">
-            Зарегистрироваться
-          </Link>
-        </p>
-      </div>
+    <div className="w-full px-6">
+        <div className="bg-white rounded-xl shadow-lg p-8 max-w-md mx-auto">
+            <AuthForm
+                fields={fields}
+                onSubmit={handleSubmit}
+                title="Вход"
+                submitLabel="Войти"
+                isLoading={isLoading}
+                error={serverError}
+            />
+
+            <p className="text-sm text-gray-500 text-center mt-4">
+                Нет аккаунта?{' '}
+                <Link to="/register"
+                                 className="text-blue-500 font-semibold hover:text-blue-600 hover:underline transition-colors">Зарегистрироваться</Link>
+            </p>
+        </div>
     </div>
   );
 }
