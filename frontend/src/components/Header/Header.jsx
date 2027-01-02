@@ -11,7 +11,6 @@ export default function Header() {
 
     useEffect(() => {
         const token = localStorage.getItem('token');
-        console.log('token', token);
 
         setIsAuth(Boolean(localStorage.getItem('token')));
     }, [location.pathname]);
